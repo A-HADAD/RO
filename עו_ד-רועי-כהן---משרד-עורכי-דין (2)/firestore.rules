@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: posts
+    // Fields: title, content, category, excerpt, imageUrl, createdAt, updatedAt, authorId, status
+    //
+    // Collection: settings
+    // Document: general
+    // Fields: phone, email, address, heroTitle, heroSubtitle, logoUrl, profileImageUrl
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email == "amos2729@gmail.com" || 
+         request.auth.token.email == "R033789491@gmail.com");
+    }
+
+    function isValidPost(data) {
+      return data.title is string && data.title.size() > 0 && data.title.size() < 200 &&
+             data.content is string && data.content.size() > 0 &&
+             data.category is string &&
+             data.createdAt is timestamp;
+    }
+
+    // Rules
+    match /posts/{postId} {
+      allow read: if true;
+      allow write: if true; // Temporarily allow for demo/independent setup where auth is restricted
+    }
+
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /contacts/{contactId} {
+      allow create: if true;
+      allow read, delete: if true;
+    }
+  }
+}

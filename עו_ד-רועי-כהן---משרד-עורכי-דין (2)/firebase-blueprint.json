@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "Post": {
+      "title": "בלוג פוסט",
+      "description": "מאמר או פוסט בבלוג המשפטי",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "כותרת הפוסט" },
+        "content": { "type": "string", "description": "תוכן הפוסט בפורמט HTML או Markdown" },
+        "category": { "type": "string", "description": "קטגוריה (למשל: נדל\"ן, התחדשות עירונית)" },
+        "excerpt": { "type": "string", "description": "תקציר קצר" },
+        "imageUrl": { "type": "string", "description": "כתובת תמונה ראשית" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "authorId": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "published"] }
+      },
+      "required": ["title", "content", "category", "createdAt"]
+    },
+    "Settings": {
+      "title": "הגדרות אתר",
+      "description": "הגדרות כלליות של האתר הניתנות לשינוי",
+      "type": "object",
+      "properties": {
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "heroTitle": { "type": "string" },
+        "heroSubtitle": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "profileImageUrl": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/posts/{postId}": {
+      "schema": "Post",
+      "description": "אוסף פוסטים בבלוג"
+    },
+    "/settings/general": {
+      "schema": "Settings",
+      "description": "הגדרות כלליות של האתר"
+    }
+  }
+}
